@@ -29,7 +29,7 @@ const todoSchema = new mongoose.Schema(
 
         status : {
             type : String,
-            enum: ["todo", "in-progress", "completed", "cancelled"],
+            enum: ["todo", "in-progress", "completed"],
             default : "todo"
         },
 
@@ -54,11 +54,11 @@ const todoSchema = new mongoose.Schema(
             enum: ["Doesn't repeat", "daily", "weekly", "monthly"],
             default : "Doesn't repeat"
         },
-        owner : {
-            type : mongoose.Schema.Types.ObjectId,
-            ref: "User",
-            required : true
-        }
+        // owner : {
+        //     type : mongoose.Schema.Types.ObjectId,
+        //     ref: "User",
+        //     required : true
+        // }
     },
 
     { timestamps: true }

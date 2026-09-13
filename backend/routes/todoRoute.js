@@ -1,7 +1,8 @@
 const express = require("express");
 const todoRoutes = express.Router();
-const {check} = require('express-validator')
+const { check, validationResult } = require("express-validator");
 const NotaTodo = require("../models/todoSchema");
+const { default: mongoose } = require("mongoose");
 
 // create todo
 todoRoutes.post(
@@ -27,9 +28,7 @@ todoRoutes.post(
 
     check("category").optional().isIn(["work", "personal", "study", "project"]),
 
-    check("status")
-      .optional()
-      .isIn(["todo", "in-progress", "completed", "cancelled"]),
+    check("status").optional().isIn(["todo", "in-progress", "completed"]),
 
     check("startDate")
       .notEmpty()
@@ -51,6 +50,11 @@ todoRoutes.post(
   async (req, res) => {
     console.log(req.url, req.method);
 
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ success: false, errors: errors.array() });
+    }
+
     try {
       const {
         title,
@@ -60,7 +64,7 @@ todoRoutes.post(
         status,
         startDate,
         endDate,
-        reminder
+        reminder,
       } = req.body;
       const todos = await NotaTodo.create({
         title,
@@ -70,7 +74,7 @@ todoRoutes.post(
         status,
         startDate,
         endDate,
-        reminder
+        reminder,
       });
 
       return res.status(201).json({
@@ -90,15 +94,144 @@ todoRoutes.post(
 );
 
 // get all todo
-todoRoutes.get("/api/not-a-todo", async () => {});
+todoRoutes.get("/api/not-a-todo", async (req, res) => {
+  console.log(req.url, req.method);
+
+  try {
+    const todos = await NotaTodo.find();
+
+    if (todos.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "No Todos Found",
+        count: 0,
+        data: [],
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Todos fetched successfully",
+      count: todos.length,
+      data: todos,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+});
 
 // get single todo
-todoRoutes.get("/api/not-a-todo/:id", async () => {});
+todoRoutes.get("/api/not-a-todo/:id", async (req, res) => {
+  console.log(req.url, req.method);
+
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid Todo Id",
+      });
+    }
+    const todo = await NotaTodo.findById(req.params.id);
+
+    if (!todo) {
+      return res.status(404).json({
+        success: false,
+        message: "Todo not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Todo fetched successfully",
+      data: todo,
+    });
+  } catch (error) {
+    console.log(error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+});
 
 // update todo
-todoRoutes.patch("/api/not-a-todo/:id", async () => {});
+todoRoutes.patch("/api/not-a-todo/:id", async (req, res) => {
+  console.log(req.url, req.method);
+
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid Todo id",
+      });
+    }
+
+    const todo = await NotaTodo.findByIdAndUpdate(req.params.id, req.body, {
+      // Updated document return karega.
+      returnDocument: "after",
+
+      // Schema validation bhi check karega.
+      runValidators: true,
+    });
+
+    if (!todo) {
+      return res.status(404).json({
+        success: false,
+        message: "Todo not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Todo updated successfully",
+      data: todo,
+    });
+  } catch (error) {
+    console.log(error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+});
 
 // delete todo
-todoRoutes.delete("/api/not-a-todo/:id", async () => {});
+todoRoutes.delete("/api/not-a-todo/:id", async (req, res) => {
+  console.log(req.url, req.method);
+
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid Todo id",
+      });
+    }
+
+    const todo = await NotaTodo.findByIdAndDelete(req.params.id);
+
+    if (!todo) {
+      return res.status(404).json({
+        success: false,
+        message: "Todo not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Todo deleted successfully",
+      data : todo
+    });
+  } catch (error) {
+    console.log(error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+});
 
 module.exports = todoRoutes;

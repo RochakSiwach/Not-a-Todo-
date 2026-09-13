@@ -2,6 +2,9 @@ const express = require('express')
 const server = express();
 const Port = 3000;
 
+const cors = require('cors');
+server.use(cors());
+
 server.use(express.json())
 
 const connectingMongoDb = require('./config/db')
