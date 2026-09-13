@@ -1,0 +1,79 @@
+.navbar{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.nav-links {
+    border: 2px solid white;
+    border-radius: 50px;
+
+    width: 400px;
+    height: fit-content;
+
+    padding: 10px;
+    margin: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: absolute;
+    top: 92%;
+    left: 38%;
+}
+
+
+.links{
+    text-decoration: none;
+    text-align: center;
+    margin: 10px;
+    color: rgb(124, 125, 125);
+}
+
+
+.links:hover{
+    color: white;
+    animation: linkAnimation 0.3s linear;
+}   
+
+@keyframes linkAnimation {
+  0% {transform: translate(0px,0px);}
+  25% {transform: translate(-2px,2px);}
+  50% {transform: translate(2px,-2px);}
+  75% {transform: translate(-2px,2px);}
+  100% {transform: translate(0px,0px);}
+}
+
+
+
+
+.auth-links{
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    position: absolute;
+    top: 0%;
+    right: 3%;
+    gap: 20%;
+    margin: 10px;
+}
+
+.login{
+    text-decoration: none;
+    border : 1px solid white;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.signup{
+    text-decoration: none;
+    background-color: white;
+    color: black;
+    border : 1px solid white;
+    border-radius: 10px;
+    padding: 10px;
+}
+
