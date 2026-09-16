@@ -5,11 +5,11 @@ import { NavLink } from "react-router-dom";
 const Navbar = () => {
   return (
     <div className="navbar">
-
+      
       <div className="nav-links">
         <NavLink className='links' to="/">Home</NavLink>
-        <NavLink className='links' to="/add-tasks">Add Todo</NavLink>
-        <NavLink className='links' to="/view-tasks">View Todo</NavLink>
+        <NavLink className='links' to="/add-tasks">Add Tasks</NavLink>
+        <NavLink className='links' to="/view-tasks">View Tasks</NavLink>
       </div>
 
       <div className="auth-links">

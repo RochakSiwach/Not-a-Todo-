@@ -1,0 +1,114 @@
+/* *{
+    margin: 0%;
+    padding: 0%;
+}
+
+.control-addTask{
+    margin: 10px;
+    padding: 10px;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+
+.task-heading{
+    text-align: center;
+    align-items: center;
+
+    padding: 10px;
+    margin: 10px;
+
+    font-size: 2.5rem;
+    font-weight: bolder;
+}   
+
+.form{
+    width: fit-content;
+    height: fit-content;
+
+    position: relative;
+    align-items: center;
+    justify-content: center;
+
+    transform: translate(50%, 50%);
+    
+
+    border: 1px solid red;
+
+} */
+
+/* *{
+    margin: 0%;
+    padding: 0%;
+} */
+
+.control-addTask {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.task-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.task-header h1 {
+  margin: 0;
+  padding: 10px;
+  font-size: 34px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.task-header p {
+  margin-top: 10px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.form {
+    width: 500px;
+    max-width: 90%;
+
+
+    padding: 20px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+}
+
+.form input,
+.form select {
+    width: 100%;
+    height: 38px;
+
+    padding: 6px 10px;
+
+    font-size: 14px;
+
+    border: 1px solid #999;
+    border-radius: 5px;
+
+    outline: none;
+}
+
+.form input:focus,
+.form select:focus {
+    border-color: #555;
+}
+
+.form label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
