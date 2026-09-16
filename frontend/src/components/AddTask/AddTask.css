@@ -1,46 +1,7 @@
-/* *{
-    margin: 0%;
-    padding: 0%;
+
+*{
+    user-select: none;
 }
-
-.control-addTask{
-    margin: 10px;
-    padding: 10px;
-    position: relative;
-    justify-content: center;
-    align-items: center;
-}
-
-.task-heading{
-    text-align: center;
-    align-items: center;
-
-    padding: 10px;
-    margin: 10px;
-
-    font-size: 2.5rem;
-    font-weight: bolder;
-}   
-
-.form{
-    width: fit-content;
-    height: fit-content;
-
-    position: relative;
-    align-items: center;
-    justify-content: center;
-
-    transform: translate(50%, 50%);
-    
-
-    border: 1px solid red;
-
-} */
-
-/* *{
-    margin: 0%;
-    padding: 0%;
-} */
 
 .control-addTask {
     width: 100%;

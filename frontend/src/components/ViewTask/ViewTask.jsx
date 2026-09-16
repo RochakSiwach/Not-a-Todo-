@@ -1,9 +1,68 @@
-import React from 'react'
+import React, { useEffect, useState } from "react";
+import "./ViewTask.css";
 
 const ViewTask = () => {
-  return (
-    <div>ViewTask</div>
-  )
-}
+  const [todos, setTodos] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
-export default ViewTask
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function handleAllTodos() {
+      try {
+        setLoading(true);
+        const response = await fetch("http://localhost:3000/api/not-a-todo/", {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Http Error ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        setTodos(data.data);
+      } catch (error) {
+        if (error.name === "AbortError") {
+          return;
+        }
+
+        console.log(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    handleAllTodos();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  return (
+    <div>
+      <h1 className="todos-header">Your Task Workspace </h1>
+
+      <div className="todos-content">
+        {loading ? (
+          <p>Loading...</p>
+        ) : todos.length === 0 ? (
+          <p>No todo yet !!</p>
+        ) : (
+          todos.map((data) => {
+            return (
+              <div key={data._id} className="todos">
+                <h4 className="todo-heading">{data.title}</h4>
+                <p className="todo-description">{data.description}</p>
+                <p className="todo-status">{data.status}</p>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default ViewTask;
