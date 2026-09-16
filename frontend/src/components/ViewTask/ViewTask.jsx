@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
 import "./ViewTask.css";
+import { useNavigate } from "react-router-dom";
 
 const ViewTask = () => {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+
+  const navigate = useNavigate()
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,7 +60,7 @@ const ViewTask = () => {
                 <p className="todo-description">{data.description}</p>
                 <div className="todo-status-and-details">
                   <p className="todo-status">{data.status}</p>
-                  <button >Check Details</button>
+                  <button onClick={()=> navigate(`/view-tasks/${data._id}`)}>Check Details</button>
                 </div>
               </div>
             );

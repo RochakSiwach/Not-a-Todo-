@@ -11,6 +11,7 @@ import App from "./App.jsx";
 import Home from "./components/Home/Home.jsx";
 import AddTask from "./components/AddTask/AddTask.jsx";
 import ViewTask from "./components/ViewTask/ViewTask.jsx";
+import TodoDetails from "./TaskDetail/TaskDetail.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -18,6 +19,7 @@ const router = createBrowserRouter(
       <Route index element={<Home />} />
       <Route path="add-tasks" element={<AddTask />} />
       <Route path="view-tasks" element={<ViewTask />} />
+      <Route path="view-todo/:id" element={<TodoDetails />} />
     </Route>,
   ),
 );

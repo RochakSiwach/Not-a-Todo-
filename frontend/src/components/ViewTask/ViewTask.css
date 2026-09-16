@@ -1,9 +1,8 @@
-
-*{
-    user-select: none;
+* {
+  user-select: none;
 }
 
-.todos-header{
+.todos-header {
   margin-top: 20px;
   padding: 10px;
   font-size: 34px;
@@ -12,71 +11,135 @@
   text-align: center;
 }
 
-.todos{
-    border: 2px dotted grey;
-    border-radius: 15px;
+.todos {
+  background: #ffffff;
+  border: 1px solid #273244;
+  color: #f8fafc;
+  border-radius: 15px;
 
-    width: 230px;
-    height: 230px;
+  width: 230px;
+  height: 230px;
 
-    margin: 20px;
+  margin: 20px;
 
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(33, 26, 23, 0.08);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.todos-content{
-    display: flex;
-      flex-wrap: wrap;
+.todos:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(33, 26, 23, 0.14);
 }
 
-.todo-heading{
-    text-align: center;
-    font-size: 1.2rem;
-
-    background-color: rgba(38, 255, 0, 0.761);
-    color: black;
-
-    height: fit-content;
-    padding: 10px;
+.todos-content {
+  display: flex;
+  flex-wrap: wrap;
 }
 
-.todo-description{
-    font-size: 1rem;  
-    padding: 10px;
-    overflow: hidden;
+.todo-heading {
+  text-align: center;
+  font-size: 1.2rem;
+
+  background-color: rgba(38, 255, 0, 0.761);
+  color: black;
+
+  height: fit-content;
+  padding: 10px;
+
+  background: #211a17;
+  color: #f5f3ee;
+}
+
+.todo-description {
+  font-size: 1rem;
+  padding: 10px;
+  overflow: hidden;
+  color: #78716c;
 }
 
 .todo-status-and-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
-.todo-status-and-details p{
-    text-align: center;
+.todo-status-and-details p {
+  text-align: center;
 
-    position: relative;
+  position: relative;
 
-    background-color: rgb(24, 27, 229);
-    color: white;
+  background: #1f4d3a;
+  color: #ffffff;
 
-    height: fit-content;
-    padding: 10px;
+  height: fit-content;
+  padding: 10px;
 
-    justify-content: start;
+  justify-content: start;
 }
 
 .todo-status-and-details button {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    background-color: #1f2937;
-    color: #5a5b5c;
-    cursor: pointer;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #ede9e1;
+  color: #211a17;
+  cursor: pointer;
 }
 .todo-status-and-details button:hover {
-    background-color: rgb(33, 33, 34);
-    color: white;
-    transition: 0.3s ease-in-out;
+  background: #1f4d3a;
+  color: #ffffff;
+  background: #f1d36b;
+  transition: 0.3s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .todos-header {
+    font-size: 30px;
+  }
+  .todos-content {
+    gap: 15px;
+    padding: 15px;
+  }
+  .todos {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 500px) {
+  .todos-header {
+    font-size: 25px;
+    padding: 8px;
+  }
+  .todos-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+  }
+  .todos {
+    width: min(90vw, 300px);
+    height: 230px;
+    margin: 0;
+  }
+
+  @media (max-width: 350px) {
+    .todos-header {
+      font-size: 22px;
+    }
+    .todos {
+      width: 92vw;
+      height: 220px;
+    }
+    .todo-heading {
+      font-size: 1rem;
+    }
+    .todo-description {
+      font-size: 0.9rem;
+    }
+  }
 }
