@@ -55,7 +55,10 @@ const ViewTask = () => {
               <div key={data._id} className="todos">
                 <h4 className="todo-heading">{data.title}</h4>
                 <p className="todo-description">{data.description}</p>
-                <p className="todo-status">{data.status}</p>
+                <div className="todo-status-and-details">
+                  <p className="todo-status">{data.status}</p>
+                  <button >Check Details</button>
+                </div>
               </div>
             );
           })

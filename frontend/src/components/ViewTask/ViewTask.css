@@ -16,8 +16,8 @@
     border: 2px dotted grey;
     border-radius: 15px;
 
-    width: 250px;
-    height: 250px;
+    width: 230px;
+    height: 230px;
 
     margin: 20px;
 
@@ -28,13 +28,14 @@
 
 .todos-content{
     display: flex;
+      flex-wrap: wrap;
 }
 
 .todo-heading{
     text-align: center;
     font-size: 1.2rem;
 
-    background-color: rgba(128, 255, 0, 0.809);
+    background-color: rgba(38, 255, 0, 0.761);
     color: black;
 
     height: fit-content;
@@ -47,14 +48,35 @@
     overflow: hidden;
 }
 
-.todo-status{
+.todo-status-and-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.todo-status-and-details p{
     text-align: center;
 
     position: relative;
 
-    background-color: rgb(0, 4, 255);
-    color: black;
+    background-color: rgb(24, 27, 229);
+    color: white;
 
     height: fit-content;
     padding: 10px;
+
+    justify-content: start;
+}
+
+.todo-status-and-details button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #1f2937;
+    color: #5a5b5c;
+    cursor: pointer;
+}
+.todo-status-and-details button:hover {
+    background-color: rgb(33, 33, 34);
+    color: white;
+    transition: 0.3s ease-in-out;
 }
