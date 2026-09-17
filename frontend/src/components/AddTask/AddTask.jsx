@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import "./AddTask.css";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useNavigate } from "react-router-dom";
 
 const AddTask = () => {
   const [title, setTitle] = useState("");
@@ -10,6 +13,8 @@ const AddTask = () => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [reminder, setReminder] = useState("daily");
+
+  const nagivate = useNavigate()
 
   const handleDateClick = (e) => {
     e.currentTarget.showPicker();
@@ -43,9 +48,20 @@ const AddTask = () => {
         throw new Error(`http error ${response.status}`);
       }
 
-      console.log("Data created:", data);
+      toast.success("Task added successfully!");
+
+      setTitle("");
+      setDescription("");
+      setStartDate("");
+      setEndDate("");
+      setReminder("");
+
+      nagivate("/view-tasks")
+      
     } catch (error) {
       console.log(error.message);
+      console.log("Backend Error:", JSON.stringify(data, null, 2));
+      toast.error("Failed to create task!");
     }
   };
 
@@ -176,6 +192,7 @@ const AddTask = () => {
 
         <input type="submit" value="Create Todo" />
       </form>
+
     </div>
   );
 };

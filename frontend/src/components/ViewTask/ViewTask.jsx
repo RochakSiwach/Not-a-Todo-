@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
 import "./ViewTask.css";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 const ViewTask = () => {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -55,14 +56,27 @@ const ViewTask = () => {
         ) : (
           todos.map((data) => {
             return (
-              <div key={data._id} className="todos">
+              <motion.div
+                drag
+                whileDrag={{ scale: 1.1 }}
+                dragConstraints={{
+                  top: -75,
+                  bottom: 400,
+                  left: -100,
+                  right: 700,
+                }}
+                key={data._id}
+                className="todos"
+              >
                 <h4 className="todo-heading">{data.title}</h4>
                 <p className="todo-description">{data.description}</p>
                 <div className="todo-status-and-details">
                   <p className="todo-status">{data.status}</p>
-                  <button onClick={()=> navigate(`/view-tasks/${data._id}`)}>Check Details</button>
+                  <button onClick={() => navigate(`/view-tasks/${data._id}`)}>
+                    Check Details
+                  </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })
         )}

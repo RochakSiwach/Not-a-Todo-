@@ -12,6 +12,8 @@ import Home from "./components/Home/Home.jsx";
 import AddTask from "./components/AddTask/AddTask.jsx";
 import ViewTask from "./components/ViewTask/ViewTask.jsx";
 import TodoDetails from "./TaskDetail/TaskDetail.jsx";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -26,6 +28,7 @@ const router = createBrowserRouter(
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <ToastContainer/>
     <RouterProvider router={router} />
   </StrictMode>,
 );

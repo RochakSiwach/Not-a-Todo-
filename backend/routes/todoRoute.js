@@ -12,7 +12,7 @@ todoRoutes.post(
       .trim()
       .notEmpty()
       .withMessage("Input input in title")
-      .isLength({ min: 3, max: 100 })
+      .isLength({ min: 1, max: 100 })
       .withMessage("Title must be atleast 2 characters long"),
 
     check("description")

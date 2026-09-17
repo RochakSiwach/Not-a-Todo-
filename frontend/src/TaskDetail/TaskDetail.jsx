@@ -53,7 +53,6 @@ const TaskDetail = () => {
     };
   }, [id]);
 
-  function handlePreviousTodo() {}
 
   return (
     <div>
@@ -70,74 +69,65 @@ const TaskDetail = () => {
         <p>Task Id : {todo._id}</p>
       </div>
 
-<div className="detail-content">
+      <div className="detail-content">
+        {loading ? (
+          <p>Loading...</p>
+        ) : error ? (
+          <p>Something went wrong while loading the task.</p>
+        ) : (
+          <div className="task-card">
+            <div className="priority-label">
+              {todo.priority?.toUpperCase()} PRIORITY
+            </div>
 
-  {loading ? (
-    <p>Loading...</p>
-  ) : error ? (
-    <p>Something went wrong while loading the task.</p>
-  ) : (
-    <div className="task-card">
+            <h2>{todo.title}</h2>
 
-      <div className="priority-label">
-        {todo.priority?.toUpperCase()} PRIORITY
+            <div className="task-divider"></div>
+
+            <p className="task-description">{todo.description}</p>
+
+            <div className="task-meta">
+              <div className="meta-box">
+                <span>Priority</span>
+                <strong>{todo.priority?.toUpperCase()}</strong>
+              </div>
+
+              <div className="meta-box">
+                <span>Category</span>
+                <strong>{todo.category?.toUpperCase()}</strong>
+              </div>
+
+              <div className="meta-box">
+                <span>Status</span>
+                <strong>{todo.status?.toUpperCase()}</strong>
+              </div>
+            </div>
+
+            <div className="task-dates">
+              <div className="date-item">
+                <span>📅 Start Date</span>
+                <strong>{new Date(todo.startDate).toDateString()}</strong>
+              </div>
+
+              <div className="date-item">
+                <span>📅 End Date</span>
+                <strong>
+                  {new Date(todo.endDate).toDateString() || "Not Set"}
+                </strong>
+              </div>
+
+              <div className="date-item">
+                <span>🔔 Reminder</span>
+                <strong>{todo.reminder || "Not Set"}</strong>
+              </div>
+            </div>
+
+            <div className="created-date">
+              Created on: {new Date(todo.createdAt).toUTCString()}
+            </div>
+          </div>
+        )}
       </div>
-
-      <h2>{todo.title}</h2>
-
-      <div className="task-divider"></div>
-
-      <p className="task-description">
-        {todo.description}
-      </p>
-
-      <div className="task-meta">
-
-        <div className="meta-box">
-          <span>Priority</span>
-          <strong>{todo.priority?.toUpperCase()}</strong>
-        </div>
-
-        <div className="meta-box">
-          <span>Category</span>
-          <strong>{todo.category?.toUpperCase()}</strong>
-        </div>
-
-        <div className="meta-box">
-          <span>Status</span>
-          <strong>{todo.status?.toUpperCase()}</strong>
-        </div>
-
-      </div>
-
-      <div className="task-dates">
-
-        <div className="date-item">
-          <span>📅 Start Date</span>
-          <strong>{new Date(todo.startDate).toDateString()}</strong>
-        </div>
-
-        <div className="date-item">
-          <span>📅 End Date</span>
-          <strong>{new Date(todo.endDate).toDateString() || "Not Set"}</strong>
-        </div>
-
-        <div className="date-item">
-          <span>🔔 Reminder</span>
-          <strong>{todo.reminder || "Not Set"}</strong>
-        </div>
-
-      </div>
-
-      <div className="created-date">
-        Created on: {new Date(todo.createdAt).toUTCString()}
-        
-      </div>
-
-    </div>
-  )}
-
-</div>
     </div>
   );
 };
