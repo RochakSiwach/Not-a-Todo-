@@ -83,97 +83,93 @@ const AddTask = () => {
         <br />
         <br />
 
-        <label htmlFor="priority">Priority </label>
-        <select
-          name="priority"
-          id="priority"
-          value={priority}
-          onChange={(e) => setPriority(e.target.value)}
-          required
+        <div className="priority-category-status">
+          <label htmlFor="priority">Priority </label>
+          <select
+            name="priority"
+            id="priority"
+            value={priority}
+            onChange={(e) => setPriority(e.target.value)}
+            required
+          >
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
 
-        >
-          <option value="low">Low</option>
-          <option value="medium">Medium</option>
-          <option value="high">High</option>
-          <option value="urgent">Urgent</option>
-        </select>
+          <br />
+          <br />
 
+          <label htmlFor="category">Category </label>
+          <select
+            name="category"
+            id="category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="study">Study</option>
+            <option value="project">Project</option>
+          </select>
+
+          <br />
+          <br />
+
+          <label htmlFor="status">Status </label>
+          <select
+            name="status"
+            id="status"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
+            <option value="todo">Todo</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
         <br />
         <br />
 
-        <label htmlFor="category">Category </label>
-        <select
-          name="category"
-          id="category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="work">Work</option>
-          <option value="personal">Personal</option>
-          <option value="study">Study</option>
-          <option value="project">Project</option>
-        </select>
+        <div className="date-reminder">
+          <label htmlFor="start-date">Start Date </label>
 
-        <br />
-        <br />
+          <input
+            type="date"
+            name="startDate"
+            id="start-date"
+            value={startDate}
+            onChange={(e) => setStartDate(e.target.value)}
+            onClick={handleDateClick}
+            required
+          />
 
-        <label htmlFor="status">Status </label>
-        <select
-          name="status"
-          id="status"
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
+          <label htmlFor="end-date">End Date </label>
 
-        >
-          <option value="todo">Todo</option>
-          <option value="in-progress">In Progress</option>
-          <option value="completed">Completed</option>
-        </select>
+          <input
+            type="date"
+            name="endDate"
+            id="end-date"
+            value={endDate}
+            onChange={(e) => setEndDate(e.target.value)}
+            onClick={handleDateClick}
+            required
+          />
 
-        <br />
-        <br />
+          <label htmlFor="reminder">Reminder </label>
 
-        <label htmlFor="start-date">Start Date </label>
-        <input
-          type="date"
-          name="startDate"
-          id="start-date"
-          value={startDate}
-          onChange={(e) => setStartDate(e.target.value)}
-          onClick={handleDateClick}
-          required
-
-        />
-
-        <br />
-        <br />
-
-        <label htmlFor="end-date">End Date </label>
-        <input
-          type="date"
-          name="endDate"
-          id="end-date"
-          value={endDate}
-          onChange={(e) => setEndDate(e.target.value)}
-          onClick={handleDateClick}
-          required
-
-        />
-
-        <br />
-        <br />
-
-        <label htmlFor="reminder">Reminder </label>
-        <select
-          name="reminder"
-          id="reminder"
-          value={reminder}
-          onChange={(e) => setReminder(e.target.value)}
-        >
-          <option value="daily">Daily</option>
-          <option value="weekly">Weekly</option>
-          <option value="monthly">Monthly</option>
-        </select>
+          <select
+            name="reminder"
+            id="reminder"
+            value={reminder}
+            onChange={(e) => setReminder(e.target.value)}
+          >
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
 
         <br />
         <br />
