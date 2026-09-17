@@ -26,9 +26,13 @@ todoRoutes.post(
       .isIn(["low", "medium", "high", "urgent"])
       .withMessage("Invalid priority"),
 
-    check("category").optional().isIn(["work", "personal", "study", "project"]),
+    check("category")
+      .optional()
+      .isIn(["work", "personal", "study", "project"]),
 
-    check("status").optional().isIn(["todo", "in-progress", "completed"]),
+    check("status")
+      .optional()
+      .isIn(["todo", "in-progress", "completed"]),
 
     check("startDate")
       .notEmpty()
@@ -223,7 +227,7 @@ todoRoutes.delete("/api/not-a-todo/:id", async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Todo deleted successfully",
-      data : todo
+      data: todo,
     });
   } catch (error) {
     console.log(error.message);

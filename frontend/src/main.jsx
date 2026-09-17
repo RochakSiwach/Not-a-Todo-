@@ -19,7 +19,7 @@ const router = createBrowserRouter(
       <Route index element={<Home />} />
       <Route path="add-tasks" element={<AddTask />} />
       <Route path="view-tasks" element={<ViewTask />} />
-      <Route path="view-todo/:id" element={<TodoDetails />} />
+      <Route path="view-tasks/:id" element={<TodoDetails />} />
     </Route>,
   ),
 );

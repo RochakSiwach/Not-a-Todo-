@@ -64,6 +64,7 @@ const AddTask = () => {
           placeholder="Enter title..."
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          required
         />
 
         <br />
@@ -88,6 +89,8 @@ const AddTask = () => {
           id="priority"
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
+          required
+
         >
           <option value="low">Low</option>
           <option value="medium">Medium</option>
@@ -120,6 +123,7 @@ const AddTask = () => {
           id="status"
           value={status}
           onChange={(e) => setStatus(e.target.value)}
+
         >
           <option value="todo">Todo</option>
           <option value="in-progress">In Progress</option>
@@ -137,6 +141,8 @@ const AddTask = () => {
           value={startDate}
           onChange={(e) => setStartDate(e.target.value)}
           onClick={handleDateClick}
+          required
+
         />
 
         <br />
@@ -150,6 +156,8 @@ const AddTask = () => {
           value={endDate}
           onChange={(e) => setEndDate(e.target.value)}
           onClick={handleDateClick}
+          required
+
         />
 
         <br />
