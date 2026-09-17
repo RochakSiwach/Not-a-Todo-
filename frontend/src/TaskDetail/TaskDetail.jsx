@@ -70,29 +70,6 @@ const TaskDetail = () => {
         <p>Task Id : {todo._id}</p>
       </div>
 
-      {/* <div className="detail-content">
-        {loading ? (
-          <p>Loading...</p>
-        ) : (
-          <div>
-            <h2>{todo.title}</h2>
-            <p>{todo.description}</p>
-            <p>{todo.priority}</p>
-            <p>{todo.category}</p>
-            <p>{todo.startDate}</p>
-            <p>{todo.endDate}</p>
-            <p>{todo.reminder}</p>
-            <p>{todo.createdAt}</p>
-
-            <div>
-              <button onClick={handlePreviousTodo}>Previous</button>
-              <button>Next</button>
-            </div>
-          </div>
-        )}
-      </div> */}
-
-
 <div className="detail-content">
 
   {loading ? (
@@ -137,12 +114,12 @@ const TaskDetail = () => {
 
         <div className="date-item">
           <span>📅 Start Date</span>
-          <strong>{todo.startDate}</strong>
+          <strong>{new Date(todo.startDate).toDateString()}</strong>
         </div>
 
         <div className="date-item">
           <span>📅 End Date</span>
-          <strong>{todo.endDate || "Not Set"}</strong>
+          <strong>{new Date(todo.endDate).toDateString() || "Not Set"}</strong>
         </div>
 
         <div className="date-item">
@@ -153,7 +130,8 @@ const TaskDetail = () => {
       </div>
 
       <div className="created-date">
-        Created on: {todo.createdAt}
+        Created on: {new Date(todo.createdAt).toUTCString()}
+        
       </div>
 
     </div>
