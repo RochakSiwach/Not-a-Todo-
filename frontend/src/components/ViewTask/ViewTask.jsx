@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import "./ViewTask.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
+import { FaTrash } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 const ViewTask = () => {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
 
   const navigate = useNavigate();
 
@@ -44,6 +45,30 @@ const ViewTask = () => {
     };
   }, []);
 
+  async function handleDeleteTodo(id) {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/not-a-todo/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            "content-type": "application/json",
+          }
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`http error ${response.status}`);
+      }
+
+      toast.success("Todo deleted successfully");
+
+      navigate("/add-tasks");
+    } catch (error) {
+      toast.error("Failed to delete todo!!");
+    }
+  }
+
+
   return (
     <div>
       <h1 className="todos-header">Your Task Workspace </h1>
@@ -68,7 +93,14 @@ const ViewTask = () => {
                 key={data._id}
                 className="todos"
               >
-                <h4 className="todo-heading">{data.title}</h4>
+                <div style={{ position: "relative", width: "100%" }}>
+                  <h4 className="todo-heading" style={{ margin: 0 }}>
+                    {data.title}
+                  </h4>
+
+                  <button onClick={()=>handleDeleteTodo(data._id)}><FaTrash color="red" size={24} className="bin" /></button> 
+                </div>
+
                 <p className="todo-description">{data.description}</p>
                 <div className="todo-status-and-details">
                   <p className="todo-status">{data.status}</p>

@@ -11,6 +11,18 @@
   text-align: center;
 }
 
+.bin {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+  background: none;
+}
+
+.bin:hover{
+  transform: scale(1.2);
+}
+
 .todos {
   background: #ffffff;
   border: 1px solid #273244;

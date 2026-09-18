@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "./TaskDetail.css";
+import { toast } from "react-toastify";
+
 
 const TaskDetail = () => {
   const { id } = useParams();
@@ -53,6 +55,29 @@ const TaskDetail = () => {
     };
   }, [id]);
 
+  async function handleDeleteTodo(id) {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/not-a-todo/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            "content-type": "application/json",
+          }
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`http error ${response.status}`);
+      }
+
+      toast.success("Todo deleted successfully");
+
+      navigate("/add-tasks");
+    } catch (error) {
+      toast.error("Failed to delete todo!!");
+    }
+  }
+  
 
   return (
     <div>
@@ -122,8 +147,9 @@ const TaskDetail = () => {
               </div>
             </div>
 
-            <div className="created-date">
-              Created on: {new Date(todo.createdAt).toUTCString()}
+            <div className="created-date" style={{display : "flex"}}>
+              <p style={{  opacity: "0.55"}}>Created on: {new Date(todo.createdAt).toUTCString()}</p>
+              <button className="delete-todo" onClick={()=>handleDeleteTodo(id)}>Delete</button>
             </div>
           </div>
         )}
