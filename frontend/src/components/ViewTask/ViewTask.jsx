@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaTrash } from "react-icons/fa";
 import { toast } from "react-toastify";
+import NoTask from "../NoTask/NoTask";
 
 const ViewTask = () => {
   const [todos, setTodos] = useState([]);
@@ -77,7 +78,7 @@ const ViewTask = () => {
         {loading ? (
           <p>Loading...</p>
         ) : todos.length === 0 ? (
-          <p>No todo yet !!</p>
+          <NoTask />
         ) : (
           todos.map((data) => {
             return (
