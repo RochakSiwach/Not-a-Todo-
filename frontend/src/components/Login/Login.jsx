@@ -1,12 +1,42 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./Login.css";
 const Login = () => {
+
+  useEffect(()=>{
+
+    const controller = new AbortController()
+    async function handleLogin() {
+      
+      try {
+
+        const response = await fetch("",{
+          signal : controller.signal
+        })
+
+        if(!response.ok){
+          throw new Error(`http error ${response.status}`)
+        }
+
+        const data = await response.json()
+
+      }catch (error) {
+        console.log(error.message)
+      }
+    }
+
+
+    return()=>{
+      controller.abort()
+    }
+
+  },[])
+
   return (
     <div className="login-container">
       {" "}
-      <form className="login-form" action="">
+      <form className="login-form" action="" method="GET">
         {" "}
-        <h1>Welcome Back</h1> <p>Login to your Not a Todo account</p>{" "}
+        <h1>Welcome Back</h1> <p>Login to your <span className="title">Not a Todo</span> account</p>{" "}
         <div className="form-group">
           {" "}
           <label htmlFor="email">Email</label>{" "}
@@ -15,6 +45,7 @@ const Login = () => {
             name="email"
             id="email"
             placeholder="Enter your email..."
+            required
           />{" "}
         </div>{" "}
         <div className="form-group">
@@ -24,6 +55,7 @@ const Login = () => {
             type="password"
             name="password"
             id="password"
+            required
             placeholder="Enter your password..."
           />{" "}
         </div>{" "}

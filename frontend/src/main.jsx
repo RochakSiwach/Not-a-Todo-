@@ -15,6 +15,7 @@ import TodoDetails from "./TaskDetail/TaskDetail.jsx";
 import Login from './components/Login/Login.jsx'
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import SignUp from "./components/Signup/SignUp.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -24,6 +25,7 @@ const router = createBrowserRouter(
       <Route path="view-tasks" element={<ViewTask />} />
       <Route path="view-tasks/:id" element={<TodoDetails />} />
       <Route path="login" element= {<Login />}/>
+      <Route path="signup" element= {<SignUp /> } />
     </Route>
   )
 );

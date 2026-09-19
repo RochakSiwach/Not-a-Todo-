@@ -2,12 +2,7 @@ const mongoose = require("mongoose");
 
 const authSchema = new mongoose.Schema(
     {
-        fullName : {
-            type : String,
-            required : true,
-            minlength : 2,
-            trim : true      
-        },
+
         username : {
             type : String,
             required : true,

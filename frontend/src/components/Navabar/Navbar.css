@@ -1,15 +1,6 @@
 *{
     user-select: none;
 }
-    
-    /* 
-.navbar{
-    position: absolute;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-} */
 
 .nav-links {
     border: 2px solid white;
@@ -42,6 +33,7 @@
 
     gap: 20%;
     margin: 10px;
+
 }
 
 .login{
@@ -50,6 +42,30 @@
     border: 1px solid white;
     border-radius: 10px;
     padding: 10px;
+}
+
+
+.login:hover{
+    transition: 0.2s ease-in-out;
+    background-color: white;
+    color: black;
+
+}
+
+
+.signup{
+    text-decoration: none;
+    background-color: white;
+    color: black;
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.signup:hover{
+    transition: 0.2s ease-in-out;
+    background-color: black;
+    color: white;
 }
 
 .links{
@@ -84,10 +100,3 @@
   z-index: 9999;
 }
 
-.login {
-  display: block;
-  color: red;
-  background: yellow;
-  font-size: 30px;
-  padding: 20px;
-}

@@ -11,8 +11,10 @@ const connectingMongoDb = require('./config/db')
 connectingMongoDb()
 
 const todoRoutes = require('./routes/todoRoute')
+const authRoute = require('./routes/authRoute');
 
 server.use(todoRoutes)
+server.use(authRoute)
 
 server.use((req,res)=>{
     res.send("page not found");
