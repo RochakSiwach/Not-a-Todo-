@@ -15,7 +15,7 @@ import TodoDetails from "./TaskDetail/TaskDetail.jsx";
 import Login from './components/Login/Login.jsx'
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import SignUp from "./components/Signup/SignUp.jsx";
+import SignUp from "./components/Signup/Signup.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(

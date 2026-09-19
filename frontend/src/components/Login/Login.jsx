@@ -2,34 +2,35 @@ import React, { useEffect } from "react";
 import "./Login.css";
 const Login = () => {
 
-  useEffect(()=>{
+  // useEffect(()=>{
 
-    const controller = new AbortController()
-    async function handleLogin() {
-      
-      try {
+  //   async function handleLogin() {
+        
+  //     const controller = new AbortController()
 
-        const response = await fetch("",{
-          signal : controller.signal
-        })
+  //     try {
 
-        if(!response.ok){
-          throw new Error(`http error ${response.status}`)
-        }
+  //       const response = await fetch("",{
+  //         signal : controller.signal
+  //       })
 
-        const data = await response.json()
+  //       if(!response.ok){
+  //         throw new Error(`http error ${response.status}`)
+  //       }
 
-      }catch (error) {
-        console.log(error.message)
-      }
-    }
+  //       const data = await response.json()
 
+  //     }catch (error) {
+  //       console.log(error.message)
+  //     }
+  //   }
+  //   handleLogin()
 
-    return()=>{
-      controller.abort()
-    }
+  //   return()=>{
+  //     controller.abort()
+  //   }
 
-  },[])
+  // },[])
 
   return (
     <div className="login-container">

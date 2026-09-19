@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./SignUp.css";
 import { toast } from "react-toastify";
 
@@ -11,37 +11,41 @@ const SignUp = () => {
   const [confirmPassword,  setConfirmPassword] = useState("")
   const [gender, setGender] = useState("")
 
+  // const navigate = useNavigate()
 
     
-    async function handleSignup() {
-      
-      try {
+    // async function handleSignup() {
+    //     e.preventDefault();
+    //   try {
         
-        const response = fetch("",{
-          method : "POST",
-          headers : {
-            "Content-Type" : "application/json"
-          },
-          body : JSON.stringify({
-            username : username,
-            email : email,
-            password : password,
-            confirmPassword : confirmPassword,
-            gender : gender
-          })
-        })
+    //     const response = await fetch("",{
+    //       method : "POST",
+    //       headers : {
+    //         "Content-Type" : "application/json"
+    //       },
+    //       body : JSON.stringify({
+    //         username : username,
+    //         email : email,
+    //         password : password,
+    //         confirmPassword : confirmPassword,
+    //         gender : gender
+    //       })
+    //     })
+         
+    //    navigate('/login')
+    //    toast.success("Accout created Successfully")
 
-      } catch (error) {
-        toast.error("Failed to Signup")
-      }
+    //   } catch (error) {
+    //     toast.error("Failed to Signup")
+    //   }
 
-    }
+    // }
 
 
   return (
     <div className="signup-container">
 
-      <form className="signup-form" action="" method="post" onSubmit={handleSignup}>
+      <form className="signup-form" action="" method="post" >
 
         <h1>Create Account</h1>
         <p>Join <span className="title">Not a Todo</span> and organize your tasks</p>
@@ -91,7 +95,7 @@ const SignUp = () => {
         <div className="form-group">
           <label htmlFor="confirm-password">Confirm Password</label>
           <input
-            type="confirm-password"
+            type="password"
             name="confirm-password"
             id="confirm-password"
             placeholder="Confirm password..."

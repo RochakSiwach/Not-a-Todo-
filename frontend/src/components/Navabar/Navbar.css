@@ -39,7 +39,7 @@
 .login{
     text-decoration: none;
     color: white;
-    border: 1px solid white;
+    border: 1px solid rgb(95, 94, 94);
     border-radius: 10px;
     padding: 10px;
 }
@@ -47,9 +47,7 @@
 
 .login:hover{
     transition: 0.2s ease-in-out;
-    background-color: white;
-    color: black;
-
+    border: 1px solid rgb(251, 249, 249);
 }
 
 
@@ -87,11 +85,7 @@
   50% {transform: translate(2px,-2px);}
   75% {transform: translate(-2px,2px);}
   100% {transform: translate(0px,0px);}
-} */
-.navbar {
-  position: fixed;
-  inset: 0;
-}
+} 
 
 .auth-links {
   position: fixed;
