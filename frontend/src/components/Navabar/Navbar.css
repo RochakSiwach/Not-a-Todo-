@@ -1,16 +1,15 @@
-
 *{
     user-select: none;
 }
-
-
+    
+    /* 
 .navbar{
     position: absolute;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
+} */
 
 .nav-links {
     border: 2px solid white;
@@ -32,6 +31,26 @@
     transform: translateX(-50%);
 } 
 
+.auth-links{
+    display: flex;
+    justify-content: end;
+    align-items: end;
+
+    position: absolute;
+    top: 0;
+    right: 3%;
+
+    gap: 20%;
+    margin: 10px;
+}
+
+.login{
+    text-decoration: none;
+    color: white;
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 10px;
+}
 
 .links{
     text-decoration: none;
@@ -52,35 +71,23 @@
   50% {transform: translate(2px,-2px);}
   75% {transform: translate(-2px,2px);}
   100% {transform: translate(0px,0px);}
+} */
+.navbar {
+  position: fixed;
+  inset: 0;
 }
 
-
-
-
-.auth-links{
-    display: flex;
-    justify-content: end;
-    align-items: end;
-    position: absolute;
-    top: 0%;
-    right: 3%;
-    gap: 20%;
-    margin: 10px;
+.auth-links {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
 }
 
-.login{
-    text-decoration: none;
-    border : 1px solid white;
-    border-radius: 10px;
-    padding: 10px;
+.login {
+  display: block;
+  color: red;
+  background: yellow;
+  font-size: 30px;
+  padding: 20px;
 }
-
-.signup{
-    text-decoration: none;
-    background-color: white;
-    color: black;
-    border : 1px solid white;
-    border-radius: 10px;
-    padding: 10px;
-}
-

@@ -12,6 +12,7 @@ import Home from "./components/Home/Home.jsx";
 import AddTask from "./components/AddTask/AddTask.jsx";
 import ViewTask from "./components/ViewTask/ViewTask.jsx";
 import TodoDetails from "./TaskDetail/TaskDetail.jsx";
+import Login from './components/Login/Login.jsx'
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -22,8 +23,9 @@ const router = createBrowserRouter(
       <Route path="add-tasks" element={<AddTask />} />
       <Route path="view-tasks" element={<ViewTask />} />
       <Route path="view-tasks/:id" element={<TodoDetails />} />
-    </Route>,
-  ),
+      <Route path="login" element= {<Login />}/>
+    </Route>
+  )
 );
 
 createRoot(document.getElementById("root")).render(

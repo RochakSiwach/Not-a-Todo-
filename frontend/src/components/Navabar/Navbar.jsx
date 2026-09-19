@@ -13,8 +13,8 @@ const Navbar = () => {
       </div>
 
       <div className="auth-links">
-        {/* <NavLink className="login" to="/login">Login</NavLink> */}
-        {/* <NavLink className="signup" to="/signup">SignUp</NavLink> */}
+        <NavLink className="login" to="/login">Login</NavLink>
+        <NavLink className="signup" to="/signup">SignUp</NavLink>
       </div>
     </div>
   );
