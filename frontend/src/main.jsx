@@ -32,7 +32,7 @@ const router = createBrowserRouter(
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ToastContainer/>
+    <ToastContainer position="bottom-right"/>
     <RouterProvider router={router} />
   </StrictMode>,
 );

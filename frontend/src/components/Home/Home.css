@@ -28,7 +28,7 @@
   height: 650px;
 
   border-radius: 50%;
-  border: 2px solid whitesmoke;
+  border: 2px dotted whitesmoke;
 
   position: absolute;
 }
@@ -38,7 +38,7 @@
   height: 450px;
 
   border-radius: 50%;
-  border: 2px solid whitesmoke;
+  border: 2px dotted whitesmoke;
 
   position: absolute;
 }
