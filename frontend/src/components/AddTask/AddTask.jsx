@@ -60,7 +60,6 @@ const AddTask = () => {
       
     } catch (error) {
       console.log(error.message);
-      console.log("Backend Error:", JSON.stringify(data, null, 2));
       toast.error("Failed to create task!");
     }
   };

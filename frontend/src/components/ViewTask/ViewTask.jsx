@@ -63,7 +63,7 @@ const ViewTask = () => {
 
       toast.success("Todo deleted successfully");
 
-      navigate("/add-tasks");
+      navigate("/view-tasks");
     } catch (error) {
       toast.error("Failed to delete todo!!");
     }
