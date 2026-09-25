@@ -2,16 +2,19 @@ require("dotenv").config();
 const express = require('express')
 const server = express();
 const Port = process.env.PORT || 3000;
+const cookieParser = require("cookie-parser")
 
 const cors = require('cors');
 server.use(cors());
 
 server.use(express.json())
 
-const connectingMongoDb = require('./config/db')
+const connectingMongoDb = require('./config/db');
 connectingMongoDb()
 
-const todoRoutes = require('./routes/todoRoute')
+server.use(cookieParser());
+
+const todoRoutes = require('./routes/todoRoute');
 const authRoute = require('./routes/authRoute');
 
 server.use(todoRoutes)
