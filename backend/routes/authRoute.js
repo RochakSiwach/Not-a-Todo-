@@ -155,28 +155,7 @@ auth.post(
         check("password")
             .trim()
             .notEmpty()
-            .withMessage("Password is required.")
-            .bail()
-            .isLength({ min: 8 })
-            .withMessage("Password must be at least 8 characters long.")
-            .bail()
-            .matches(/[A-Z]/)
-            .withMessage(
-                "Password must contain at least one uppercase character."
-            )
-            .bail()
-            .matches(/[a-z]/)
-            .withMessage(
-                "Password must contain at least one lowercase character."
-            )
-            .bail()
-            .matches(/[0-9]/)
-            .withMessage("Password must contain at least one number.")
-            .bail()
-            .matches(/[!@#$%^&*()[\]';.,]/)
-            .withMessage(
-                "Password must contain at least one special symbol."
-            ),
+            .withMessage("Password is required."),
     ], 
     async (req,res) => {
         try {
