@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./SignUp.css";
 import { toast } from "react-toastify";
-
+import { useNavigate } from "react-router-dom";
 
 const SignUp = () => {
 
@@ -11,41 +11,45 @@ const SignUp = () => {
   const [confirmPassword,  setConfirmPassword] = useState("")
   const [gender, setGender] = useState("")
 
-  // const navigate = useNavigate()
+  const navigate = useNavigate()
 
     
-    // async function handleSignup() {
-    //     e.preventDefault();
-    //   try {
+    async function handleSignup(e) {
+        e.preventDefault();
+      try {
         
-    //     const response = await fetch("",{
-    //       method : "POST",
-    //       headers : {
-    //         "Content-Type" : "application/json"
-    //       },
-    //       body : JSON.stringify({
-    //         username : username,
-    //         email : email,
-    //         password : password,
-    //         confirmPassword : confirmPassword,
-    //         gender : gender
-    //       })
-    //     })
+        const response = await fetch("http://localhost:3001/api/auth/register",{
+          method : "POST",
+          headers : {
+            "Content-Type" : "application/json"
+          },
+          body : JSON.stringify({
+            username : username,
+            email : email,
+            password : password,
+            confirmPassword : confirmPassword,
+            gender : gender
+          })
+        })
+
+        if(!response.ok){
+          throw new Error(`http error ${response.status}`)
+        }
          
-    //    navigate('/login')
-    //    toast.success("Accout created Successfully")
+       navigate('/login')
+       toast.success("Accout created Successfully")
 
-    //   } catch (error) {
-    //     toast.error("Failed to Signup")
-    //   }
+      } catch (error) {
+        toast.error("Failed to Signup")
+      }
 
-    // }
+    }
 
 
   return (
     <div className="signup-container">
 
-      <form className="signup-form" action="" method="post" >
+      <form className="signup-form" action="" method="post" onSubmit={handleSignup} >
 
         <h1>Create Account</h1>
         <p>Join <span className="title">Not a Todo</span> and organize your tasks</p>

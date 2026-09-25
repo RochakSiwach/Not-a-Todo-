@@ -1,8 +1,11 @@
+require("dotenv").config();
 const express = require("express");
 const auth = express.Router();
 const { check, validationResult } = require("express-validator");
 const authSchema = require("../models/authSchema");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const JWT_SECRET = process.env.JWT_SECRET
 
 auth.post(
     "/api/auth/register",
@@ -31,7 +34,6 @@ auth.post(
             .normalizeEmail(),
 
         check("password")
-            .trim()
             .notEmpty()
             .withMessage("Password is required.")
             .bail()
@@ -192,9 +194,29 @@ auth.post(
                 })
             }
 
+            const payload = {
+                userId : user._id
+            }
+
+            const token = jwt.sign(
+                payload,
+                JWT_SECRET,
+                {
+                    expiresIn : "5m"
+                    // expiresIn : process.env.JWT_EXPIRES_IN
+                }
+            )
+
+            res.cookie("token", token,{
+                httpOnly : true,
+                secure : false,
+                sameSite : "lax",
+                maxAge : 5 * 60 * 1000
+            })
+
             res.status(200).json({
                 success : true,
-                message : "Login Successful"
+                message : "Login Successful",
             })
 
         } catch (error) {

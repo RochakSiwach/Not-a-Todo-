@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require('express')
 const server = express();
-const Port = 3000;
+const Port = process.env.PORT || 3000;
 
 const cors = require('cors');
 server.use(cors());
@@ -22,5 +22,6 @@ server.use((req,res)=>{
 })
 
 server.listen(Port, (req,res)=>{
-    console.log(`http://localhost:${Port}`)
+    console.log(`http://localhost:${Port}`);
+    console.log(process.env.JWT_SECRET)
 })
