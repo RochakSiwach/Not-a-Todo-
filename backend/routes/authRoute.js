@@ -209,8 +209,8 @@ auth.post(
 
             res.cookie("token", token,{
                 httpOnly : true,
-                secure : false,
-                sameSite : "lax",
+                // secure : true,
+                // sameSite : "lax",
                 maxAge : 5 * 60 * 1000
             })
 

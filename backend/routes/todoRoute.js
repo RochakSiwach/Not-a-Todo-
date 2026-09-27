@@ -3,10 +3,11 @@ const todoRoutes = express.Router();
 const { check, validationResult } = require("express-validator");
 const NotaTodo = require("../models/todoSchema");
 const { default: mongoose } = require("mongoose");
+const {isAuth} = require("../middleware/authMiddleware")
 
 // create todo
 todoRoutes.post(
-  "/api/not-a-todo",
+  "/api/not-a-todo", isAuth,
   [
     check("title")
       .trim()
@@ -98,7 +99,7 @@ todoRoutes.post(
 );
 
 // get all todo
-todoRoutes.get("/api/not-a-todo", async (req, res) => {
+todoRoutes.get("/api/not-a-todo", isAuth, async (req, res) => {
   console.log(req.url, req.method);
 
   try {
@@ -129,7 +130,7 @@ todoRoutes.get("/api/not-a-todo", async (req, res) => {
 });
 
 // get single todo
-todoRoutes.get("/api/not-a-todo/:id", async (req, res) => {
+todoRoutes.get("/api/not-a-todo/:id", isAuth, async (req, res) => {
   console.log(req.url, req.method);
 
   try {
@@ -163,7 +164,7 @@ todoRoutes.get("/api/not-a-todo/:id", async (req, res) => {
 });
 
 // update todo
-todoRoutes.patch("/api/not-a-todo/:id", async (req, res) => {
+todoRoutes.patch("/api/not-a-todo/:id", isAuth, async (req, res) => {
   console.log(req.url, req.method);
 
   try {
@@ -204,7 +205,7 @@ todoRoutes.patch("/api/not-a-todo/:id", async (req, res) => {
 });
 
 // delete todo
-todoRoutes.delete("/api/not-a-todo/:id", async (req, res) => {
+todoRoutes.delete("/api/not-a-todo/:id", isAuth, async (req, res) => {
   console.log(req.url, req.method);
 
   try {

@@ -20,6 +20,7 @@ const ViewTask = () => {
         setLoading(true);
         const response = await fetch("http://localhost:3000/api/not-a-todo/", {
           signal: controller.signal,
+          credentials : "include",
         });
 
         if (!response.ok) {

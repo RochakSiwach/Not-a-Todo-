@@ -24,6 +24,7 @@ const TaskDetail = () => {
           `http://localhost:3000/api/not-a-todo/${id}`,
           {
             signal: controller.signal,
+          credentials : "include",
           },
         );
 
@@ -61,6 +62,7 @@ const TaskDetail = () => {
         `http://localhost:3000/api/not-a-todo/${id}`,
         {
           method: "DELETE",
+          credentials : "include",
           headers: {
             "content-type": "application/json",
           }

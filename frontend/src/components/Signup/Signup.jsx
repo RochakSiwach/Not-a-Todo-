@@ -113,7 +113,7 @@ const SignUp = () => {
         <div className="form-group">
           <label htmlFor="gender">Gender</label>
 
-          <select name="gender" id="gender" required defaultValue="" value={gender} onChange={(e)=>{setGender(e.target.value)}}>
+          <select name="gender" id="gender" required value={gender} onChange={(e)=>{setGender(e.target.value)}}>
             <option value="" disabled>
               Select your gender
             </option>

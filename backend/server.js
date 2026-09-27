@@ -5,7 +5,10 @@ const Port = process.env.PORT || 3000;
 const cookieParser = require("cookie-parser")
 
 const cors = require('cors');
-server.use(cors());
+server.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 
 server.use(express.json())
 
