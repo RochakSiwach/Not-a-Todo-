@@ -16,14 +16,17 @@ import Login from './components/Login/Login.jsx'
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SignUp from "./components/Signup/Signup.jsx";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<App />}>
-      <Route index element={<Home />} />
-      <Route path="add-tasks" element={<AddTask />} />
-      <Route path="view-tasks" element={<ViewTask />} />
-      <Route path="view-tasks/:id" element={<TodoDetails />} />
+      <Route index element={<Home />} /> 
+      <Route element={<ProtectedRoute />}> 
+        <Route path="add-tasks" element={<AddTask />} />
+        <Route path="view-tasks" element={<ViewTask />} />
+        <Route path="view-tasks/:id" element={<TodoDetails />} />
+      </Route>
       <Route path="login" element= {<Login />}/>
       <Route path="signup" element= {<SignUp /> } />
     </Route>

@@ -5,6 +5,7 @@ const { check, validationResult } = require("express-validator");
 const authSchema = require("../models/authSchema");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const { isAuth } = require("../middleware/authMiddleware");
 const JWT_SECRET = process.env.JWT_SECRET
 
 auth.post(
@@ -202,7 +203,7 @@ auth.post(
                 payload,
                 JWT_SECRET,
                 {
-                    expiresIn : "5m"
+                    expiresIn : "59m"
                     // expiresIn : process.env.JWT_EXPIRES_IN
                 }
             )
@@ -211,12 +212,12 @@ auth.post(
                 httpOnly : true,
                 // secure : true,
                 // sameSite : "lax",
-                maxAge : 5 * 60 * 1000
+                maxAge : 59 * 60 * 1000
             })
 
             res.status(200).json({
                 success : true,
-                message : "Login Successful",
+                message : "Login Successful"
             })
 
         } catch (error) {
@@ -227,5 +228,21 @@ auth.post(
             })
         }
 })
+
+auth.get(
+    "/api/auth/me",
+    isAuth,
+    (req, res) => {
+
+        console.log(req.url, req.method);
+
+        return res.status(200).json({
+            success: true,
+            user: req.user,
+        });
+    }
+);
+
+
 
 module.exports = auth;
