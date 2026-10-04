@@ -6,6 +6,8 @@ const ProtectedRoute = () => {
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
+  const [login, setLogin] = useState(true)
+
 useEffect(() => {
   const controller = new AbortController();
 
@@ -42,7 +44,12 @@ useEffect(() => {
     return <Navigate to="/login" replace />;
   }
 
-  return <Outlet />;
+  return(
+    <div>
+
+      <Outlet />;
+    </div>
+  ) 
 };
 
 export default ProtectedRoute;
