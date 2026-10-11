@@ -6,7 +6,8 @@ const authSchema = require("../models/authSchema");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { isAuth } = require("../middleware/authMiddleware");
-const JWT_SECRET = process.env.JWT_SECRET
+const JWT_SECRET = process.env.JWT_SECRET;
+
 
 auth.post(
     "/api/auth/register",
@@ -227,6 +228,27 @@ auth.post(
                 message : "Internal Server Error"
             })
         }
+})
+
+auth.post('/api/auth/logout', async (req,res) => {
+    console.log(req.url, req.method);
+
+    try {
+        res.clearCookie("token");
+
+        return res.status(200).json({
+            success: true,
+            message: "Logout successful."
+        });
+    } catch (error) {
+        console.error("Logout Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error."
+        });
+    }
+
 })
 
 auth.get(

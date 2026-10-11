@@ -94,3 +94,17 @@
   z-index: 9999;
 }
 
+.audio{
+
+    margin: 20px;
+    color: rgb(124, 125, 125);
+
+    border: 1px solid grey;
+    border-radius: 10px;
+    
+    width: fit-content;
+    padding: 10px;
+
+    position: fixed;
+    bottom: 10px;
+}

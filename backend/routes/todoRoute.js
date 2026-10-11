@@ -3,7 +3,7 @@ const todoRoutes = express.Router();
 const { check, validationResult } = require("express-validator");
 const NotaTodo = require("../models/todoSchema");
 const { default: mongoose } = require("mongoose");
-const {isAuth} = require("../middleware/authMiddleware")
+const { isAuth } = require("../middleware/authMiddleware");
 
 // create todo
 todoRoutes.post(
@@ -128,6 +128,67 @@ todoRoutes.get("/api/not-a-todo", isAuth, async (req, res) => {
     });
   }
 });
+
+// todoRoutes.get("/api/not-a-todo", isAuth, async (req, res) => {
+//   console.log(req.url, req.body);
+
+//   try {
+//     const page =
+//       req.query.page === undefined ? 1 : Number.parseInt(req.query.page, 10);
+
+//     const limit =
+//       req.query.limit === undefined ? 20 : Number.parseInt(req.query.limit, 10);
+
+//     if (Number.isNaN(page) || page < 1) {
+//       return res.status(400).json({
+//         success: false,
+//         error: {
+//           code: "INVALID_PAGE",
+//           message: "Page must be a positive number.",
+//         },
+//       });
+//     }
+
+//     if (Number.isNaN(limit) || limit < 1 || limit > 100) {
+//       return res.status(400).json({
+//         success: false,
+//         error: {
+//           code: "INVALID_LIMIT",
+//           message: "Limit must be between 1 and 100.",
+//         },
+//       });
+//     }
+
+//     const skip = (page - 1) * limit;
+
+// const todos = await NotaTodo.find()
+//   .sort({ _id: 1 })
+//   .skip(skip)
+//   .limit(limit);
+
+//     if (todos.length === 0) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "No Todo Found.",
+//         count: 0,
+//         data: [],
+//       });
+//     }
+
+//     return res.status(200).json({
+//       success: true,
+//       message: "Todos fetched successfully",
+//       count: todos.length,
+//       data: todos,
+//     });
+//   } catch (error) {
+//     console.log("Something went wrong");
+//     return res.status(501).json({
+//       success: false,
+//       message: "Internal server error",
+//     });
+//   }
+// });
 
 // get single todo
 todoRoutes.get("/api/not-a-todo/:id", isAuth, async (req, res) => {

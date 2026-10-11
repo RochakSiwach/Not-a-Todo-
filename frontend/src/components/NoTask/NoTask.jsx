@@ -1,4 +1,5 @@
-import Emoji from '../../assets/LE.png';import './NoTask.css'
+import Emoji from '../../assets/LE.png';
+import './NoTask.css'
 
 const NoTask = () => {
   return (

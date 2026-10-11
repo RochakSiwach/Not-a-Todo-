@@ -24,7 +24,7 @@ const TaskDetail = () => {
           `http://localhost:3000/api/not-a-todo/${id}`,
           {
             signal: controller.signal,
-          credentials : "include",
+            credentials : "include",
           },
         );
 
