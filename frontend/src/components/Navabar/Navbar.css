@@ -36,7 +36,7 @@
 
 }
 
-.login{
+.login {
     text-decoration: none;
     color: white;
     border: 1px solid rgb(95, 94, 94);
@@ -44,6 +44,20 @@
     padding: 10px;
 }
 
+.logout{
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgb(95, 94, 94);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.logout:hover{
+    transition: 0.2s ease-in-out;
+    border: 1px solid rgb(251, 249, 249);
+    cursor: pointer;
+
+}
 
 .login:hover{
     transition: 0.2s ease-in-out;
